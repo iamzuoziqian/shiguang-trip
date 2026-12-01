@@ -1,0 +1,34 @@
+<view class="wrap">
+  <view wx:if="{{trips.length === 0}}" class="empty">
+    <view class="empty-icon">🧳</view>
+    <view class="empty-title">还没有行程</view>
+    <view class="empty-sub">去「规划行程」生成第一份 AI 旅行攻略</view>
+    <button class="btn-primary empty-btn" bindtap="onGoPlan">开始规划</button>
+  </view>
+
+  <block wx:else>
+    <view class="list-head">
+      <text class="list-title">共 {{trips.length}} 份行程</text>
+      <text class="list-tip">长按可删除</text>
+    </view>
+
+    <view
+      wx:for="{{trips}}"
+      wx:key="id"
+      class="trip-card"
+      data-id="{{item.id}}"
+      bindtap="onOpen"
+      bindlongpress="onLongPress"
+    >
+      <view class="trip-top">
+        <text class="trip-dest">{{item.dest}}</text>
+        <text class="trip-days">{{item.days}} 天</text>
+      </view>
+      <view wx:if="{{item.summary}}" class="trip-summary">{{item.summary}}</view>
+      <view class="trip-foot">
+        <text class="trip-time">{{item.timeText}}</text>
+        <text class="trip-open">查看 ›</text>
+      </view>
+    </view>
+  </block>
+</view>

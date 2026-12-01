@@ -1,0 +1,13 @@
+# 依赖
+node_modules/
+
+# 本地敏感配置：含服务地址与 API key，绝对不能入库
+utils/config.local.js
+
+# 微信开发者工具的个人设置（含本地调试配置）
+project.private.config.json
+
+# 测试产物
+test/shot-*.png
+*.log
+.DS_Store

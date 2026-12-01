@@ -1,0 +1,191 @@
+/* 首页：iOS 分组列表。分组标题在卡片外，卡片内用 1rpx 发丝线分隔行。 */
+.page {
+  padding: 0 24rpx 48rpx;
+  box-sizing: border-box;
+}
+
+/*
+ * 键盘弹起时补一段底部空档，否则页面没有足够的可滚动距离，
+ * 最后一个输入框永远滚不到键盘上方（会被 tabBar 压住）。
+ * 720rpx ≈ 360px，覆盖常见机型的键盘高度。
+ */
+.page.kb-open {
+  padding-bottom: 720rpx;
+}
+
+/* ---------- 大标题 ---------- */
+.hdr {
+  padding: 32rpx 8rpx 28rpx;
+}
+
+.hdr-title {
+  font-size: 64rpx;
+  font-weight: 700;
+  letter-spacing: -1rpx;
+  line-height: 1.15;
+}
+
+.hdr-sub {
+  font-size: 28rpx;
+  color: rgba(60, 60, 67, 0.6);
+  margin-top: 8rpx;
+}
+
+/* ---------- 分组 ---------- */
+.group {
+  margin-bottom: 32rpx;
+}
+
+.group-foot {
+  font-size: 23rpx;
+  color: rgba(60, 60, 67, 0.6);
+  padding: 10rpx 12rpx 0;
+  line-height: 1.45;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+/* 行与行之间的发丝线，左侧留出与文字对齐的缩进（iOS 分隔线不顶到卡片边缘） */
+.card > view + view {
+  position: relative;
+}
+
+.card > view + view::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 28rpx;
+  right: 0;
+  height: 1rpx;
+  background: rgba(60, 60, 67, 0.18);
+}
+
+/* ---------- 单值行：标签在左，控件在右 ---------- */
+.row {
+  display: flex;
+  align-items: center;
+  min-height: 104rpx;
+  padding: 0 28rpx;
+}
+
+.row-label {
+  flex-shrink: 0;
+  font-size: 30rpx;
+  color: #000;
+}
+
+.row-input {
+  flex: 1;
+  min-width: 0;
+  height: 104rpx;
+  line-height: normal;
+  margin-left: 20rpx;
+  text-align: right;
+  font-size: 30rpx;
+  color: #000;
+}
+
+.row-picker {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-value {
+  text-align: right;
+  font-size: 30rpx;
+  color: #c7c7cc;
+}
+
+.row-value.on {
+  color: #000;
+}
+
+.row-clear {
+  flex-shrink: 0;
+  font-size: 26rpx;
+  color: #007aff;
+  padding: 20rpx 0 20rpx 24rpx;
+}
+
+/* ---------- 步进器 ---------- */
+.stepper {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  height: 64rpx;
+  background: #f2f2f7;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.step-btn {
+  width: 68rpx;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #007aff;
+}
+
+.step-btn:active {
+  background: #e5e5ea;
+}
+
+.step-val {
+  width: 88rpx;
+  height: 64rpx;
+  line-height: normal;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #000;
+}
+
+/* ---------- 多值块：标签在上，选项在下 ---------- */
+.block {
+  padding: 26rpx 28rpx;
+}
+
+.block-label {
+  font-size: 30rpx;
+  color: #000;
+  margin-bottom: 18rpx;
+}
+
+.inline-row {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-top: 16rpx;
+}
+
+.fill-input {
+  flex: 1;
+  min-width: 0;
+  height: 76rpx;
+  line-height: normal;
+  background: #f2f2f7;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 27rpx;
+  color: #000;
+}
+
+.dash {
+  color: #c7c7cc;
+  flex-shrink: 0;
+}
+
+/* ---------- 底部 ---------- */
+.footnote {
+  margin-top: 26rpx;
+  font-size: 22rpx;
+  color: rgba(60, 60, 67, 0.6);
+  text-align: center;
+  line-height: 1.5;
+}

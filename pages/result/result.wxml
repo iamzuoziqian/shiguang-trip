@@ -1,0 +1,154 @@
+<view class="wrap">
+  <!-- ============ 生成中 ============ -->
+  <view wx:if="{{stage === 'generating' || stage === 'locating'}}" class="state-card">
+    <view class="spinner"></view>
+    <view class="state-title">{{stateTitle}}</view>
+    <view class="state-sub">{{stateSub}}</view>
+
+    <view wx:if="{{stage === 'locating'}}" class="progress-bar">
+      <view class="progress-fill" style="width: {{locatePct}}%"></view>
+    </view>
+
+    <view wx:if="{{stage === 'generating' && elapsed >= 3}}" class="state-elapsed">已等待 {{elapsed}} 秒</view>
+  </view>
+
+  <!-- ============ 失败 ============ -->
+  <view wx:elif="{{stage === 'error'}}" class="state-card">
+    <view class="state-icon">😕</view>
+    <view class="state-title">生成失败</view>
+    <view class="state-sub">{{errMsg}}</view>
+    <button class="btn-primary retry" bindtap="onRetry">重新生成</button>
+  </view>
+
+  <!-- ============ 结果 ============ -->
+  <block wx:else>
+    <view class="meta-head">
+      <view class="meta-title">{{meta}}</view>
+      <button class="share-btn" open-type="share">分享</button>
+    </view>
+
+    <view wx:if="{{plan.summary}}" class="bar bar-warm">🎯 {{plan.summary}}</view>
+
+    <view wx:if="{{plan.reserveTotal > 0}}" class="bar bar-book">
+      🎫 有 {{plan.reserveTotal}} 个场馆需要提前预约，现场可能不售票。点卡片里的电话或官网先确认
+    </view>
+
+    <view wx:if="{{plan.conflictTotal > 0}}" class="bar bar-alert">
+      ⚠️ 有 {{plan.conflictTotal}} 处时间安排与真实开放时间对不上，已在下方标出，建议调整或到现场前再确认
+    </view>
+
+    <view wx:if="{{!plan.hasDate}}" class="bar bar-hint">
+      ℹ️ 没填出发日期，只能核对开放时段；周一闭馆这类按星期变化的规则判断不了
+    </view>
+
+    <view wx:if="{{plan.budget_estimate}}" class="bar bar-gold">💰 人均预算：{{plan.budget_estimate}}</view>
+
+    <view wx:if="{{plan.start_point || plan.end_point}}" class="bar bar-blue">
+      <text>📍 起点：{{plan.start_point || '—'}}</text>
+      <text class="bar-sep">→</text>
+      <text>终点：{{plan.end_point || '—'}}</text>
+    </view>
+
+    <!-- 分天 -->
+    <view wx:for="{{plan.days}}" wx:key="day" wx:for-item="d" class="card day-card">
+      <view class="day-head">
+        <text class="day-num">第 {{d.day}} 天</text>
+        <text wx:if="{{d.dateText}}" class="day-date">{{d.dateText}} {{d.weekdayName}}</text>
+        <text class="day-theme">{{d.theme}}</text>
+      </view>
+
+      <view wx:for="{{d.spots}}" wx:key="name" wx:for-item="sp" class="spot">
+        <text class="spot-time">{{sp.time}}</text>
+        <view class="spot-main">
+          <view class="spot-name-line">
+            <text class="spot-name">{{sp.name}}</text>
+            <text wx:if="{{sp.tag}}" class="spot-tag">{{sp.tag}}</text>
+            <text wx:if="{{!sp.isHotel && !sp.located}}" class="spot-miss">未定位</text>
+          </view>
+          <view wx:if="{{sp.desc}}" class="spot-desc">{{sp.desc}}</view>
+
+          <view
+            wx:if="{{sp.hoursText || sp.hoursLabel}}"
+            class="spot-hours lv-{{sp.hoursLevel}}"
+          >
+            <text wx:if="{{sp.hoursText}}" class="hours-text">🕘 {{sp.hoursText}}</text>
+            <text wx:if="{{sp.hoursLabel}}" class="hours-badge">{{sp.hoursLabel}}</text>
+          </view>
+          <view wx:if="{{sp.hoursDetail && sp.hoursLevel !== 'ok'}}" class="hours-detail">{{sp.hoursDetail}}</view>
+
+          <view
+            wx:if="{{!sp.isHotel && (sp.reserveLevel === 'must' || sp.reserveLevel === 'likely')}}"
+            class="spot-reserve rv-{{sp.reserveLevel}}"
+          >
+            <text class="rv-badge">{{sp.reserveLabel}}</text>
+            <text class="rv-note">{{sp.reserveNote}}</text>
+          </view>
+
+          <view wx:if="{{!sp.isHotel && (sp.telDial || sp.website)}}" class="spot-contact">
+            <view
+              wx:if="{{sp.telDial}}"
+              class="cta"
+              data-tel="{{sp.telDial}}"
+              data-name="{{sp.name}}"
+              catchtap="onCallVenue"
+            >📞 打官方电话确认</view>
+            <view
+              wx:if="{{sp.website}}"
+              class="cta"
+              data-url="{{sp.website}}"
+              catchtap="onCopySite"
+            >🔗 复制官网</view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{d.canMap}}" class="map-entry" data-day="{{d.day}}" bindtap="onOpenMap">
+        🗺️ 查看第 {{d.day}} 天路线图
+      </view>
+      <view wx:elif="{{d.locatedCount === 1}}" class="map-entry disabled">本日仅 1 个地点定位成功，暂无法成线</view>
+    </view>
+
+    <!-- 酒店 -->
+    <view wx:if="{{plan.hotels.length}}" class="card">
+      <view class="card-title">🏨 沿途住宿推荐</view>
+      <view wx:for="{{plan.hotels}}" wx:key="index" wx:for-item="h" class="hotel-card">
+        <view class="hotel-top">
+          <text class="hotel-idx">{{index + 1}}</text>
+          <text class="hotel-area">{{h.area}}</text>
+          <text wx:if="{{h.price}}" class="hotel-price">{{h.price}}</text>
+        </view>
+        <view wx:if="{{h.reason}}" class="hotel-reason">📍 {{h.reason}}</view>
+        <view wx:if="{{h.tip}}" class="hotel-tip">💡 {{h.tip}}</view>
+        <view class="hotel-copy" data-kw="{{h.keyword}}" bindtap="onCopyKeyword">复制「{{h.keyword}}」去订房</view>
+      </view>
+      <view class="hint">小程序内不能直接跳转外部订房平台，复制关键词后打开携程 / 美团 App 粘贴搜索即可。</view>
+    </view>
+
+    <view wx:elif="{{plan.hotelsMissing}}" class="card">
+      <view class="card-title">🏨 沿途住宿推荐</view>
+      <view class="hotel-missing">这次没有生成住宿建议。在下面对它说「补上住宿推荐」，或者直接告诉它你的住宿偏好。</view>
+    </view>
+
+    <!-- 免责 -->
+    <view class="footnote">
+      行程由 AI 生成，仅供参考，出行前请以实际交通与景点开放情况为准
+    </view>
+
+    <view class="bottom-space"></view>
+  </block>
+</view>
+
+<!-- ============ 底部微调栏 ============ -->
+<view wx:if="{{stage === 'done'}}" class="adjust-bar">
+  <input
+    class="adjust-input"
+    value="{{adjustText}}"
+    placeholder="提要求微调，如：第二天换成公园"
+    placeholder-class="ph"
+    confirm-type="send"
+    adjust-position="{{true}}"
+    bindinput="onAdjustInput"
+    bindconfirm="onAdjust"
+  />
+  <view class="adjust-btn {{adjusting ? 'busy' : ''}}" bindtap="onAdjust">{{adjusting ? '调整中' : '调整'}}</view>
+</view>

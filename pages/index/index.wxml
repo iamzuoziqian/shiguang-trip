@@ -1,0 +1,295 @@
+<view class="page {{kbOpen ? 'kb-open' : ''}}">
+  <view class="hdr">
+    <view class="hdr-title">拾光旅行</view>
+    <view class="hdr-sub">说个想去的地方，剩下的交给我</view>
+  </view>
+
+  <view class="group">
+    <view class="card">
+      <view class="row">
+        <text class="row-label">目的地</text>
+        <input
+          class="row-input"
+          value="{{dest}}"
+          placeholder="必填"
+          placeholder-class="ph"
+          maxlength="30"
+          bindinput="onDestInput"
+        />
+      </view>
+
+      <view class="row">
+        <text class="row-label">天数</text>
+        <view class="stepper">
+          <view class="step-btn" bindtap="decDays">−</view>
+          <input
+            class="step-val"
+            type="number"
+            value="{{days}}"
+            bindinput="onDaysInput"
+            bindblur="onDaysBlur"
+          />
+          <view class="step-btn" bindtap="incDays">+</view>
+        </view>
+      </view>
+
+      <view class="row">
+        <text class="row-label">人数</text>
+        <view class="stepper">
+          <view class="step-btn" bindtap="decPeople">−</view>
+          <input
+            class="step-val"
+            type="number"
+            value="{{people}}"
+            bindinput="onPeopleInput"
+            bindblur="onPeopleBlur"
+          />
+          <view class="step-btn" bindtap="incPeople">+</view>
+        </view>
+      </view>
+
+      <view class="row">
+        <text class="row-label">出发日期</text>
+        <picker
+          class="row-picker"
+          mode="date"
+          value="{{startDate || todayYmd}}"
+          start="{{todayYmd}}"
+          end="2030-12-31"
+          bindchange="onPickDate"
+        >
+          <view class="row-value {{startDate ? 'on' : ''}}">{{startDateText || '未选择'}}</view>
+        </picker>
+        <view wx:if="{{startDate}}" class="row-clear" catchtap="onClearDate">清除</view>
+      </view>
+    </view>
+    <view class="group-foot">选填，会按每天的星期安排行程</view>
+  </view>
+
+  <view class="group">
+    <view class="card">
+      <view class="block">
+        <view class="block-label">人均预算</view>
+        <view class="chip-group">
+          <view
+            wx:for="{{tiers}}"
+            wx:key="value"
+            class="chip {{!customBudget && budgetTier === index ? 'on' : ''}}"
+            data-index="{{index}}"
+            bindtap="onPickTier"
+          >{{item.label}}</view>
+          <view class="chip {{customBudget ? 'on' : ''}}" bindtap="onPickCustom">自定义</view>
+        </view>
+        <view wx:if="{{customBudget}}" class="inline-row">
+          <input
+            class="fill-input"
+            type="number"
+            value="{{budgetLow}}"
+            placeholder="最低"
+            placeholder-class="ph"
+            bindinput="onBudgetLow"
+          />
+          <text class="dash">—</text>
+          <input
+            class="fill-input"
+            type="number"
+            value="{{budgetHigh}}"
+            placeholder="最高"
+            placeholder-class="ph"
+            bindinput="onBudgetHigh"
+          />
+        </view>
+      </view>
+
+      <view class="row">
+        <text class="row-label">往返交通费</text>
+        <input
+          class="row-input"
+          type="number"
+          value="{{flightCost}}"
+          placeholder="元/人，可留空"
+          placeholder-class="ph"
+          bindinput="onFlightInput"
+        />
+      </view>
+
+      <view class="row">
+        <text class="row-label">住宿预算</text>
+        <input
+          class="row-input"
+          type="number"
+          value="{{hotelCost}}"
+          placeholder="元/人，可留空"
+          placeholder-class="ph"
+          bindinput="onHotelInput"
+        />
+      </view>
+    </view>
+    <view class="group-foot">人均预算含往返交通与住宿</view>
+  </view>
+
+  <view class="group">
+    <view class="card">
+      <view class="block">
+        <view class="block-label">去程</view>
+        <view class="chip-group">
+          <view
+            wx:for="{{depOptions}}"
+            wx:key="*this"
+            class="chip {{(depCustom ? item === '其他' : dep === item) ? 'on' : ''}}"
+            data-v="{{item}}"
+            bindtap="onPickDep"
+          >{{item}}</view>
+        </view>
+        <view wx:if="{{depCustom}}" class="inline-row">
+          <input
+            id="f-dep"
+            data-id="f-dep"
+            class="fill-input"
+            value="{{depOther}}"
+            placeholder="例如：先飞再转高铁"
+            placeholder-class="ph"
+            maxlength="20"
+            adjust-position="{{false}}"
+            bindfocus="onFieldFocus"
+            bindblur="onFieldBlur"
+            bindinput="onDepOther"
+          />
+        </view>
+      </view>
+
+      <view class="block">
+        <view class="block-label">返程</view>
+        <view class="chip-group">
+          <view
+            wx:for="{{retOptions}}"
+            wx:key="*this"
+            class="chip {{(retCustom ? item === '其他' : ret === item) ? 'on' : ''}}"
+            data-v="{{item}}"
+            bindtap="onPickRet"
+          >{{item}}</view>
+        </view>
+        <view wx:if="{{retCustom}}" class="inline-row">
+          <input
+            id="f-ret"
+            data-id="f-ret"
+            class="fill-input"
+            value="{{retOther}}"
+            placeholder="例如：坐船去、飞回来"
+            placeholder-class="ph"
+            maxlength="20"
+            adjust-position="{{false}}"
+            bindfocus="onFieldFocus"
+            bindblur="onFieldBlur"
+            bindinput="onRetOther"
+          />
+        </view>
+      </view>
+
+      <view class="block">
+        <view class="block-label">当地出行</view>
+        <view class="chip-group">
+          <view
+            wx:for="{{localOptions}}"
+            wx:key="*this"
+            class="chip {{(localCustom ? item === '其他' : local === item) ? 'on' : ''}}"
+            data-v="{{item}}"
+            bindtap="onPickLocal"
+          >{{item}}</view>
+        </view>
+        <view wx:if="{{localCustom}}" class="inline-row">
+          <input
+            id="f-local"
+            data-id="f-local"
+            class="fill-input"
+            value="{{localOther}}"
+            placeholder="例如：租摩托、包船"
+            placeholder-class="ph"
+            maxlength="20"
+            adjust-position="{{false}}"
+            bindfocus="onFieldFocus"
+            bindblur="onFieldBlur"
+            bindinput="onLocalOther"
+          />
+        </view>
+      </view>
+    </view>
+    <view class="group-foot">去程和返程可以不一样；当地出行只算到达后的市内移动</view>
+  </view>
+
+  <view class="group">
+    <view class="card">
+      <view class="block">
+        <view class="block-label">节奏</view>
+        <view class="chip-group">
+          <view
+            wx:for="{{paces}}"
+            wx:key="*this"
+            class="chip {{pace === item ? 'on' : ''}}"
+            data-v="{{item}}"
+            bindtap="onPickPace"
+          >{{item}}</view>
+        </view>
+      </view>
+
+      <view class="block">
+        <view class="block-label">偏好</view>
+        <view class="chip-group">
+          <view
+            wx:for="{{prefList}}"
+            wx:key="name"
+            class="chip {{item.on ? 'on' : ''}}"
+            data-index="{{index}}"
+            bindtap="onTogglePref"
+          >{{item.name}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="group">
+    <view class="card">
+      <view class="block">
+        <view class="block-label">小红书攻略</view>
+        <textarea
+          id="f-xhs"
+          data-id="f-xhs"
+          class="textarea"
+          value="{{xhs}}"
+          placeholder="贴链接，或把攻略要点摘进来"
+          placeholder-class="ph"
+          maxlength="800"
+          adjust-position="{{false}}"
+          bindfocus="onFieldFocus"
+          bindblur="onFieldBlur"
+          bindinput="onXhsInput"
+          auto-height
+        />
+      </view>
+
+      <view class="block">
+        <view class="block-label">补充说明</view>
+        <textarea
+          id="f-extra"
+          data-id="f-extra"
+          class="textarea"
+          value="{{extra}}"
+          placeholder="带老人、想看夜景、不吃辣、第一天下午才到…"
+          placeholder-class="ph"
+          maxlength="300"
+          adjust-position="{{false}}"
+          bindfocus="onFieldFocus"
+          bindblur="onFieldBlur"
+          bindinput="onExtraInput"
+          auto-height
+        />
+      </view>
+    </view>
+  </view>
+
+  <button class="btn-primary" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onSubmit">
+    生成我的行程
+  </button>
+
+  <view class="footnote">行程由 AI 生成，出行前请核对实际交通与开放时间</view>
+</view>

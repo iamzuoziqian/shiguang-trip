@@ -1,0 +1,492 @@
+.state-card {
+  background: var(--card);
+  border: 1rpx solid var(--line);
+  border-radius: 24rpx;
+  padding: 60rpx 36rpx;
+  text-align: center;
+  margin-top: 40rpx;
+}
+
+.spinner {
+  width: 64rpx;
+  height: 64rpx;
+  margin: 0 auto 30rpx;
+  border: 5rpx solid #e3e9f5;
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.state-icon {
+  font-size: 60rpx;
+  margin-bottom: 16rpx;
+}
+
+.state-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  margin-bottom: 12rpx;
+}
+
+.state-sub {
+  font-size: 24rpx;
+  color: var(--sub);
+  line-height: 1.7;
+}
+
+.progress-bar {
+  height: 10rpx;
+  background: #e5e5ea;
+  border-radius: 999rpx;
+  overflow: hidden;
+  margin-top: 34rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999rpx;
+  transition: width 0.25s ease;
+}
+
+.state-elapsed {
+  margin-top: 26rpx;
+  font-size: 22rpx;
+  color: #9aa1ab;
+  letter-spacing: 1rpx;
+}
+
+.retry {
+  margin-top: 34rpx;
+}
+
+/* ---------- 结果 ---------- */
+.meta-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0 20rpx;
+}
+
+.meta-title {
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.share-btn {
+  font-size: 24rpx;
+  color: var(--accent);
+  background: #fff;
+  border: 1rpx solid #c9d8f5;
+  border-radius: 999rpx;
+  padding: 8rpx 26rpx;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.bar {
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  font-size: 25rpx;
+  margin-bottom: 18rpx;
+  line-height: 1.6;
+}
+
+.bar-warm {
+  background: #fff7ed;
+  border: 1rpx solid #f0e0c0;
+  color: #7c5a1a;
+}
+
+.bar-gold {
+  background: #fdf8ec;
+  border: 1rpx solid #ecdfc0;
+  color: #8a6a24;
+}
+
+.bar-blue {
+  background: #eef6fb;
+  border: 1rpx solid #d3e6f5;
+  color: #2a5a8a;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.bar-sep {
+  color: #b9c9d8;
+  margin: 0 4rpx;
+}
+
+.bar-alert {
+  background: #fdeeeb;
+  border: 1rpx solid #f3ccc4;
+  color: #a53a28;
+  font-weight: 600;
+}
+
+.bar-hint {
+  background: #f2f2f7;
+  border: 1rpx solid #dde5f0;
+  color: #5a6577;
+}
+
+.bar-book {
+  background: #fdf4e8;
+  border: 1rpx solid #f0dcc0;
+  color: #8a5a18;
+  font-weight: 600;
+}
+
+.day-date {
+  font-size: 22rpx;
+  color: #8a6a24;
+  background: #fdf8ec;
+  border-radius: 6rpx;
+  padding: 2rpx 12rpx;
+}
+
+/* ---------- 营业时间 ---------- */
+.spot-hours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10rpx;
+  margin-top: 10rpx;
+}
+
+.hours-text {
+  font-size: 21rpx;
+  color: #8a929e;
+}
+
+.hours-badge {
+  font-size: 20rpx;
+  border-radius: 6rpx;
+  padding: 2rpx 10rpx;
+}
+
+.lv-ok .hours-badge {
+  color: #2f7d4f;
+  background: #eef8f1;
+}
+
+.lv-warn .hours-badge {
+  color: #9a6a1a;
+  background: #fdf6e8;
+}
+
+.lv-bad .hours-badge {
+  color: #b3402f;
+  background: #fdeeeb;
+  font-weight: 600;
+}
+
+.lv-mute .hours-badge {
+  color: #8a929e;
+  background: #f4f3ef;
+}
+
+.lv-warn .hours-text,
+.lv-bad .hours-text {
+  color: #8a6a24;
+}
+
+.hours-detail {
+  font-size: 21rpx;
+  color: #b3402f;
+  margin-top: 6rpx;
+  line-height: 1.55;
+}
+
+.lv-warn .hours-detail {
+  color: #9a6a1a;
+}
+
+/* ---------- 预约提示 ---------- */
+.spot-reserve {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10rpx;
+  margin-top: 10rpx;
+}
+
+.rv-badge {
+  font-size: 21rpx;
+  padding: 3rpx 12rpx;
+  border-radius: 6rpx;
+  white-space: nowrap;
+}
+
+.rv-must .rv-badge {
+  background: #fdeee6;
+  border: 1rpx solid #f2cdb8;
+  color: #a5501f;
+  font-weight: 600;
+}
+
+.rv-likely .rv-badge {
+  background: #f4f6f9;
+  border: 1rpx solid #dde4ee;
+  color: #5f6b7d;
+}
+
+.rv-note {
+  font-size: 21rpx;
+  line-height: 1.55;
+}
+
+.rv-must .rv-note {
+  color: #94501f;
+}
+
+.rv-likely .rv-note {
+  color: #79838f;
+}
+
+.spot-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+
+.cta {
+  font-size: 22rpx;
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  background: #fff;
+  border: 1rpx solid #cfdce8;
+  color: #35597a;
+  line-height: 1.4;
+}
+
+.cta:active {
+  background: #eef4fa;
+}
+
+.day-card {
+  padding: 26rpx 24rpx;
+}
+
+.day-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16rpx;
+  padding-bottom: 18rpx;
+  border-bottom: 1rpx dashed var(--line);
+  margin-bottom: 6rpx;
+}
+
+.day-num {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.day-theme {
+  font-size: 25rpx;
+  color: var(--sub);
+}
+
+.spot {
+  display: flex;
+  gap: 18rpx;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f4f2ec;
+}
+
+.spot:last-child {
+  border-bottom: none;
+}
+
+.spot-time {
+  width: 92rpx;
+  flex-shrink: 0;
+  font-size: 23rpx;
+  color: #9aa1ab;
+  padding-top: 4rpx;
+}
+
+.spot-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.spot-name-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.spot-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.spot-tag {
+  font-size: 20rpx;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 6rpx;
+  padding: 2rpx 10rpx;
+}
+
+.spot-miss {
+  font-size: 20rpx;
+  color: #b08442;
+  background: #fdf6e8;
+  border-radius: 6rpx;
+  padding: 2rpx 10rpx;
+}
+
+.spot-desc {
+  font-size: 24rpx;
+  color: var(--sub);
+  margin-top: 6rpx;
+  line-height: 1.6;
+}
+
+.map-entry {
+  margin-top: 20rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 14rpx;
+  padding: 18rpx 0;
+}
+
+.map-entry.disabled {
+  color: #a3a9b2;
+  background: #f5f4f0;
+  font-size: 24rpx;
+}
+
+/* ---------- 酒店 ---------- */
+.hotel-card {
+  border: 1rpx solid var(--line);
+  border-radius: 16rpx;
+  padding: 22rpx;
+  margin-bottom: 18rpx;
+  background: #fdfcfa;
+}
+
+.hotel-top {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 10rpx;
+}
+
+.hotel-idx {
+  width: 34rpx;
+  height: 34rpx;
+  line-height: 34rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: #fff;
+  background: var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.hotel-area {
+  font-size: 27rpx;
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+}
+
+.hotel-price {
+  font-size: 24rpx;
+  color: #8a6a24;
+  font-weight: 600;
+}
+
+.hotel-reason,
+.hotel-tip {
+  font-size: 23rpx;
+  color: var(--sub);
+  line-height: 1.65;
+  margin-bottom: 6rpx;
+}
+
+.hotel-copy {
+  margin-top: 14rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--accent);
+  border: 1rpx solid #d5e2fa;
+  border-radius: 12rpx;
+  padding: 14rpx 0;
+  background: #fff;
+}
+
+.hotel-missing {
+  font-size: 24rpx;
+  color: #7b8794;
+  line-height: 1.7;
+  padding: 10rpx 0;
+}
+
+.footnote {
+  margin: 30rpx 0 0;  font-size: 21rpx;
+  color: #a3a9b2;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.bottom-space {
+  height: 140rpx;
+}
+
+/* ---------- 底部微调 ---------- */
+.adjust-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.97);
+  border-top: 1rpx solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+.adjust-input {
+  flex: 1;
+  min-width: 0;
+  border: 1rpx solid #e5e5ea;
+  border-radius: 14rpx;
+  background: #f2f2f7;
+  padding: 16rpx 20rpx;
+  font-size: 26rpx;
+  min-height: 40rpx;
+}
+
+.adjust-btn {
+  flex-shrink: 0;
+  background: var(--accent);
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 600;
+  border-radius: 14rpx;
+  padding: 18rpx 30rpx;
+  line-height: 1.3;
+}
+
+.adjust-btn.busy {
+  background: #a8bde8;
+}
